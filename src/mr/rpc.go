@@ -23,7 +23,30 @@ type ExampleReply struct {
 }
 
 // Add your RPC definitions here.
+type TaskType int
 
+const (
+	MapTask TaskType = iota
+	ReduceTask
+	WaitTask
+	ExitTask
+)
+
+type GetTaskArgs struct{}
+type GetTaskReply struct {
+	Type     TaskType
+	TaskId   int
+	Filename string
+	NMap     int
+	NReduce  int
+}
+
+type ReportTaskArgs struct {
+	Type   TaskType
+	TaskId int
+}
+
+type ReportTaskReply struct{}
 
 // Cook up a unique-ish UNIX-domain socket name
 // in /var/tmp, for the coordinator.
