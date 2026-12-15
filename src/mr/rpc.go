@@ -35,7 +35,7 @@ const (
 type GetTaskArgs struct{}
 type GetTaskReply struct {
 	Type     TaskType
-	TaskId   int
+	TaskID   int
 	Filename string
 	NMap     int
 	NReduce  int
@@ -43,7 +43,7 @@ type GetTaskReply struct {
 
 type ReportTaskArgs struct {
 	Type   TaskType
-	TaskId int
+	TaskID int
 }
 
 type ReportTaskReply struct{}
